@@ -19,7 +19,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/index.js",
-    "seed": "node server/seed.js"
+    "seed": "node server/seed.js",
+    "import": "node server/import.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

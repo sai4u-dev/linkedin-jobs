@@ -1,4 +1,5 @@
 import { AuthProvider, useAuth } from './context/AuthContext.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 import Login from './components/Login.jsx'
 import Shell from './components/Shell.jsx'
 import Icon from './components/Icon.jsx'
@@ -30,8 +31,10 @@ function Gate() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Gate />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Gate />
+      </AuthProvider>
+    </ThemeProvider>
   )
 }

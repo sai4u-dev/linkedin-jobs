@@ -19,7 +19,6 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
   const now = useNow()
   const [search, setSearch] = useState(seed?.q || '')
   const [debounced, setDebounced] = useState(seed?.q || '')
-  const [filter, setFilter] = useState('')
   const [location, setLocation] = useState('')
   const [sort, setSort] = useState('order')
   const [view, setView] = useState('grid')
@@ -45,14 +44,13 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
   const queryString = useMemo(() => {
     const params = new URLSearchParams({
       q: debounced,
-      filter,
       location,
       sort,
       page: String(page),
       limit: String(PAGE_SIZE),
     })
     return params.toString()
-  }, [debounced, filter, location, sort, page])
+  }, [debounced, location, sort, page])
 
   useEffect(() => {
     let cancelled = false
@@ -74,17 +72,11 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
   }, [queryString, refreshKey, reload])
 
   const facets = data?.facets
-  const activeCount = [filter, location, debounced].filter(Boolean).length
-
-  function updateFilter(next) {
-    setFilter((current) => (current === next ? '' : next))
-    setPage(1)
-  }
+  const activeCount = [location, debounced].filter(Boolean).length
 
   function resetAll() {
     setSearch('')
     setDebounced('')
-    setFilter('')
     setLocation('')
     setSort('order')
     setPage(1)
@@ -155,7 +147,13 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
 
             <label className="select">
               <Icon name="filter" size={16} />
-              <select value={sort} onChange={(event) => setSort(event.target.value)}>
+              <select
+                value={sort}
+                onChange={(event) => {
+                  setSort(event.target.value)
+                  setPage(1)
+                }}
+              >
                 {SORTS.map((option) => (
                   <option value={option.value} key={option.value}>
                     {option.label}
@@ -165,27 +163,6 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
               <Icon name="chevronDown" size={14} />
             </label>
           </div>
-        </div>
-
-        <div className="chip-row">
-          <button
-            className={`chip ${!filter ? 'is-active' : ''}`}
-            onClick={() => {
-              setFilter('')
-              setPage(1)
-            }}
-          >
-            All tracks
-          </button>
-          {(facets?.filters || []).map((item) => (
-            <button
-              key={item.name}
-              className={`chip ${filter === item.name ? 'is-active' : ''}`}
-              onClick={() => updateFilter(item.name)}
-            >
-              {item.name} <span>{item.count}</span>
-            </button>
-          ))}
         </div>
 
         <div className="toolbar-foot">
@@ -343,7 +320,7 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
           <EmptyState
             icon="search"
             title="No listings match these filters"
-            text="Try a different keyword, role track or location — or clear the filters to see the full dataset."
+            text="Try a different keyword or location — or clear the filters to see the full dataset."
           />
         </div>
       )}

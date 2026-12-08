@@ -110,6 +110,34 @@ function normalizeListing(listing, sourceFile) {
   }
 }
 
+function mergeSearches(sources) {
+  const byKeyword = new Map()
+
+  for (const { raw } of sources) {
+    for (const search of raw.searches || []) {
+      const key = (search.keyword || search.page_title || '').trim().toLowerCase()
+      if (!key) continue
+
+      const existing = byKeyword.get(key)
+      if (!existing) {
+        byKeyword.set(key, { ...search })
+        continue
+      }
+
+      existing.visible_card_count = Math.max(
+        existing.visible_card_count || 0,
+        search.visible_card_count || 0
+      )
+      existing.results_collected = Boolean(existing.results_collected || search.results_collected)
+      existing.source_url = existing.source_url || search.source_url || ''
+      existing.page_title = existing.page_title || search.page_title || ''
+      existing.collected_at = search.collected_at || existing.collected_at || ''
+    }
+  }
+
+  return [...byKeyword.values()]
+}
+
 function buildDataset(raw, file, importedCount) {
   if (file === 'freshers.json') {
     return {
@@ -181,9 +209,27 @@ async function run() {
     await Job.insertMany(docs, { ordered: true })
   }
 
-  await Dataset.insertMany(
-    sources.map(({ file, raw }) => buildDataset(raw, file, importedByFile.get(file) || 0))
+  const nonFresherSources = sources.filter(({ file }) => file !== 'freshers.json')
+  const fresherSources = sources.filter(({ file }) => file === 'freshers.json')
+  const latestSource = nonFresherSources[nonFresherSources.length - 1]
+  const nonFresherCount = nonFresherSources.reduce(
+    (sum, { file }) => sum + (importedByFile.get(file) || 0),
+    0
   )
+
+  const datasetDocs = []
+  if (latestSource) {
+    const dataset = buildDataset(latestSource.raw, latestSource.file, nonFresherCount)
+    dataset.searches = mergeSearches([...nonFresherSources].reverse())
+    dataset.result_count = nonFresherCount
+    datasetDocs.push(dataset)
+  }
+
+  for (const { file, raw } of fresherSources) {
+    datasetDocs.push(buildDataset(raw, file, importedByFile.get(file) || 0))
+  }
+
+  await Dataset.insertMany(datasetDocs)
 
   console.log(`Seeded ${docs.length} listings across ${sources.length} sources into MongoDB`)
   console.log(`Skipped ${sources.reduce((sum, { raw }) => sum + (raw.listings?.length || 0), 0) - docs.length} invalid/duplicate rows`)
@@ -192,8 +238,15 @@ async function run() {
   await mongoose.disconnect()
 }
 
-run().catch(async (error) => {
-  console.error('Seed failed:', error.message)
-  await mongoose.disconnect().catch(() => {})
-  process.exit(1)
-})
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+
+if (isDirectRun) {
+  run().catch(async (error) => {
+    console.error('Seed failed:', error.message)
+    await mongoose.disconnect().catch(() => {})
+    process.exit(1)
+  })
+}
+
+export { normalizeListing, mergeSearches, deriveDateString }

@@ -7,6 +7,7 @@ import Jobs from '../pages/Jobs.jsx'
 import Analytics from '../pages/Analytics.jsx'
 import Dataset from '../pages/Dataset.jsx'
 import JobDrawer from './JobDrawer.jsx'
+import ThemeSwitch from './ThemeSwitch.jsx'
 
 const NAV = [
   { id: 'overview', label: 'Overview', icon: 'grid', caption: 'Market snapshot' },
@@ -161,6 +162,7 @@ export default function Shell() {
           </div>
 
           <div className="topbar__right">
+            <ThemeSwitch />
             <span className="live-chip topbar__live">
               <span className="dot dot--live" /> Live
             </span>

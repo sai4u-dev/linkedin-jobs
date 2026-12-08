@@ -14,7 +14,7 @@ const jobSchema = new mongoose.Schema(
     job_url: { type: String, required: true, unique: true },
     apply_link: { type: String, default: '' },
     matched_searches: { type: [String], default: [] },
-    positions_by_search: { type: Map, of: Number, default: {} },
+    positions_by_search: { type: mongoose.Schema.Types.Mixed, default: {} },
     search_keyword: { type: String, default: '' },
     position_in_search: { type: Number, default: null },
     data_source: { type: String, default: '' },

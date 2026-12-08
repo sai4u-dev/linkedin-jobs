@@ -182,13 +182,16 @@ app.get('/api/jobs', requireAuth, async (req, res) => {
   if (filter) query.matched_searches = filter
   if (location) {
     const rx = new RegExp(escapeRegex(location.trim()), 'i')
-    query.$or = [...(query.$or || []), { city: rx }, { region: rx }, { location: rx }, { search_keyword: rx }]
+    query.$and = [
+      ...(query.$and || []),
+      { $or: [{ city: rx }, { region: rx }, { location: rx }, { search_keyword: rx }] },
+    ]
   }
 
   const sortMap = {
     order: { order: 1 },
-    recent: { posted_hours: 1, order: 1 },
-    oldest: { posted_hours: -1, order: 1 },
+    recent: { posted_at: -1, posted_hours: 1, order: 1 },
+    oldest: { posted_at: 1, posted_hours: -1, order: 1 },
     company: { company: 1, order: 1 },
     title: { title: 1, order: 1 },
   }

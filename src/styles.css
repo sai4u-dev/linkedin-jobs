@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   --bg: #070910;
@@ -1709,20 +1710,20 @@ ul {
 /* Toolbar / jobs page */
 
 .toolbar-card {
-  padding: 18px;
+  padding: 14px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(22, 27, 44, 0.72), rgba(13, 17, 29, 0.88));
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .toolbar-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -1732,7 +1733,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 42px;
+  height: 40px;
   padding: 0 12px;
   border-radius: 11px;
   border: 1px solid var(--border);
@@ -1776,7 +1777,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 42px;
+  height: 40px;
   padding: 0 10px;
   border-radius: 11px;
   border: 1px solid var(--border);
@@ -1850,8 +1851,8 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -3449,6 +3450,736 @@ ul {
   }
 
   .app-footer__spacer {
+    display: none;
+  }
+}
+
+/* ---------- Theme switch ---------- */
+
+.login-panel {
+  position: relative;
+}
+
+.login-theme-float {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 5;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-switch__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-switch__options {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.theme-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: 0.16s ease;
+}
+
+.theme-switch__btn:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.theme-switch__btn.is-active {
+  color: var(--text);
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.theme-switch__index {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+.theme-switch--compact .theme-switch__title {
+  display: none;
+}
+
+/* ---------- Brutalism theme (Option 02) ---------- */
+
+:root[data-theme='brutalist'] {
+  --bg: #f4f0e6;
+  --bg-2: #ece6d6;
+  --surface: #fffdf6;
+  --surface-solid: #fffdf6;
+  --surface-2: #f0ebdd;
+  --surface-3: #e6dfcc;
+  --border: #111111;
+  --border-strong: #111111;
+  --text: #0d0d0d;
+  --text-soft: #1c1c1c;
+  --muted: #5c5646;
+  --violet: #2d5bff;
+  --violet-2: #e0342d;
+  --cyan: #007f7f;
+  --green: #008a43;
+  --amber: #b88600;
+  --pink: #c2186a;
+  --red: #c92a22;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: 6px 6px 0 #111111;
+  --font: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Archivo Black', 'Space Grotesk', 'Inter', sans-serif;
+}
+
+:root[data-theme='brutalist'] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.045) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.045) 0 1px, transparent 1px 30px),
+    #f4f0e6;
+  background-attachment: fixed;
+  color: #0d0d0d;
+}
+
+:root[data-theme='brutalist'] ::selection {
+  background: #ffcc00;
+  color: #111;
+}
+
+:root[data-theme='brutalist'] ::-webkit-scrollbar-thumb {
+  background: #111;
+  border-radius: 0;
+}
+
+:root[data-theme='brutalist'] :focus-visible {
+  outline: 3px solid #2d5bff;
+  outline-offset: 2px;
+}
+
+:root[data-theme='brutalist'] .ambient,
+:root[data-theme='brutalist'] .orb,
+:root[data-theme='brutalist'] .grid-glow,
+:root[data-theme='brutalist'] .refresh-line {
+  display: none !important;
+}
+
+:root[data-theme='brutalist'] h1,
+:root[data-theme='brutalist'] h2,
+:root[data-theme='brutalist'] h3,
+:root[data-theme='brutalist'] .brand-name,
+:root[data-theme='brutalist'] .topbar__left h1,
+:root[data-theme='brutalist'] .card__title,
+:root[data-theme='brutalist'] .login-headline h1,
+:root[data-theme='brutalist'] .login-card__head h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+:root[data-theme='brutalist'] .card,
+:root[data-theme='brutalist'] .toolbar-card,
+:root[data-theme='brutalist'] .stat-card,
+:root[data-theme='brutalist'] .job-card,
+:root[data-theme='brutalist'] .insight-card,
+:root[data-theme='brutalist'] .coverage-card,
+:root[data-theme='brutalist'] .pulse-card,
+:root[data-theme='brutalist'] .login-card,
+:root[data-theme='brutalist'] .login-preview {
+  background: #fffdf6 !important;
+  border: 3px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 #111 !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme='brutalist'] .card::before,
+:root[data-theme='brutalist'] .toolbar-card::before,
+:root[data-theme='brutalist'] .insight-card::before,
+:root[data-theme='brutalist'] .job-card::before,
+:root[data-theme='brutalist'] .job-card::after,
+:root[data-theme='brutalist'] .stat-card::after,
+:root[data-theme='brutalist'] .dataset-card::after,
+:root[data-theme='brutalist'] .topbar::after,
+:root[data-theme='brutalist'] .login-card::before,
+:root[data-theme='brutalist'] .pulse-card::before,
+:root[data-theme='brutalist'] .ring::after {
+  display: none !important;
+}
+
+:root[data-theme='brutalist'] .job-card:hover,
+:root[data-theme='brutalist'] .insight-card:hover,
+:root[data-theme='brutalist'] .stat-card:hover,
+:root[data-theme='brutalist'] .coverage-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: #111 !important;
+  box-shadow: 9px 9px 0 #111 !important;
+}
+
+:root[data-theme='brutalist'] .brand-mark,
+:root[data-theme='brutalist'] .lock-badge {
+  background: #ffcc00 !important;
+  color: #111 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111 !important;
+}
+
+:root[data-theme='brutalist'] .brand-name {
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .brand-name span {
+  color: #e0342d;
+}
+
+:root[data-theme='brutalist'] .gradient-text {
+  background: #ffcc00;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #111;
+  color: #111;
+  display: inline-block;
+  padding: 0 6px;
+  box-shadow: 5px 5px 0 #111;
+}
+
+:root[data-theme='brutalist'] .sidebar {
+  background: #111 !important;
+  border-right: 3px solid #111 !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme='brutalist'] .sidebar__tag,
+:root[data-theme='brutalist'] .nav__label {
+  color: #9d9787;
+}
+
+:root[data-theme='brutalist'] .nav__item {
+  border: 2px solid transparent !important;
+  border-radius: 0 !important;
+  color: #c9c3b2;
+}
+
+:root[data-theme='brutalist'] .nav__item:hover {
+  background: #222 !important;
+  color: #fffdf6;
+}
+
+:root[data-theme='brutalist'] .nav__item.is-active {
+  background: #ffcc00 !important;
+  color: #111 !important;
+  border-color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .nav__icon {
+  background: transparent !important;
+  border: 2px solid #3a3a3a !important;
+  border-radius: 0 !important;
+}
+
+:root[data-theme='brutalist'] .nav__item.is-active .nav__icon {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: #ffcc00 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='brutalist'] .nav__badge {
+  background: #ffcc00 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .nav__active-bar {
+  display: none !important;
+}
+
+:root[data-theme='brutalist'] .dataset-card {
+  background: #1b1b1b !important;
+  border: 2px solid #fffdf6 !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .dataset-card__head,
+:root[data-theme='brutalist'] .dataset-card__meta {
+  color: #b9b3a3;
+}
+
+:root[data-theme='brutalist'] .dataset-card__value {
+  color: #fffdf6;
+}
+
+:root[data-theme='brutalist'] .dataset-card__bar {
+  background: #3a3a3a;
+  border: 1px solid #fffdf6;
+  border-radius: 0;
+}
+
+:root[data-theme='brutalist'] .dataset-card__bar span {
+  background: #ffcc00;
+  border-radius: 0;
+}
+
+:root[data-theme='brutalist'] .sidebar__user {
+  background: #1b1b1b !important;
+  border: 2px solid #fffdf6 !important;
+  border-radius: 0 !important;
+}
+
+:root[data-theme='brutalist'] .sidebar__user strong {
+  color: #fffdf6;
+}
+
+:root[data-theme='brutalist'] .sidebar__user small,
+:root[data-theme='brutalist'] .sidebar__spacer + * {
+  color: #b9b3a3;
+}
+
+:root[data-theme='brutalist'] .user-avatar {
+  border-radius: 0 !important;
+  border: 2px solid #111;
+  box-shadow: 3px 3px 0 #ffcc00;
+}
+
+:root[data-theme='brutalist'] .topbar {
+  background: #fffdf6 !important;
+  border-bottom: 3px solid #111 !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme='brutalist'] .topbar__left p {
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .topbar__search,
+:root[data-theme='brutalist'] .search-field,
+:root[data-theme='brutalist'] .select {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .topbar__search:focus-within,
+:root[data-theme='brutalist'] .search-field:focus-within,
+:root[data-theme='brutalist'] .select:focus-within {
+  border-color: #2d5bff !important;
+  box-shadow: 4px 4px 0 #2d5bff;
+}
+
+:root[data-theme='brutalist'] .topbar__search kbd {
+  background: #111;
+  border: 1px solid #111;
+  border-radius: 0;
+  color: #ffcc00;
+}
+
+:root[data-theme='brutalist'] .select select option {
+  background: #fffdf6;
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .topbar__user {
+  border-left: 2px solid #111;
+}
+
+:root[data-theme='brutalist'] .topbar__user small {
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .live-chip {
+  background: #111 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  color: #ffcc00 !important;
+  box-shadow: 3px 3px 0 #ffcc00;
+}
+
+:root[data-theme='brutalist'] .dot--live {
+  background: #00a651;
+  box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.18);
+}
+
+:root[data-theme='brutalist'] .btn {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+  color: #111 !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='brutalist'] .btn:hover {
+  background: #ffcc00 !important;
+  border-color: #111 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111;
+}
+
+:root[data-theme='brutalist'] .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #111;
+}
+
+:root[data-theme='brutalist'] .btn--primary,
+:root[data-theme='brutalist'] .btn--primary:hover {
+  background: #ffcc00 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .btn--soft {
+  background: #e6dfcc !important;
+}
+
+:root[data-theme='brutalist'] .btn--ghost {
+  background: #fffdf6 !important;
+}
+
+:root[data-theme='brutalist'] .icon-btn {
+  border-radius: 0 !important;
+}
+
+:root[data-theme='brutalist'] .icon-btn:hover {
+  background: #ffcc00 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .chip {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+  font-weight: 600;
+}
+
+:root[data-theme='brutalist'] .chip:hover {
+  background: #ffcc00 !important;
+  border-color: #111 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .chip.is-active {
+  background: #111 !important;
+  border-color: #111 !important;
+  box-shadow: 3px 3px 0 #ffcc00;
+  color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .toolbar-foot {
+  border-top: 2px solid #111;
+}
+
+:root[data-theme='brutalist'] .view-toggle {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .view-toggle__btn {
+  border-radius: 0 !important;
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .view-toggle__btn.is-active {
+  background: #111 !important;
+  color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .tag {
+  background: #f0ebdd !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .tag--accent {
+  background: #ffcc00 !important;
+  border-color: #111 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .tag--muted {
+  background: #e6dfcc !important;
+}
+
+:root[data-theme='brutalist'] .posted-pill {
+  background: #f0ebdd !important;
+  border: 1.5px solid #111 !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .posted-pill--fresh {
+  background: #d9f7e4 !important;
+  border-color: #111 !important;
+  color: #005c2c !important;
+}
+
+:root[data-theme='brutalist'] .posted-pill--fresh::before {
+  background: #008a43;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+:root[data-theme='brutalist'] .job-avatar,
+:root[data-theme='brutalist'] .job-avatar--lg {
+  border: 2px solid #111;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .job-card:hover .job-avatar {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111;
+}
+
+:root[data-theme='brutalist'] .stat-card__icon {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  color: #111 !important;
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .stat-card__value {
+  font-family: var(--font-display);
+}
+
+:root[data-theme='brutalist'] .data-table {
+  border: 2px solid #111;
+  border-collapse: collapse;
+}
+
+:root[data-theme='brutalist'] .data-table th {
+  background: #111 !important;
+  border: 1px solid #111 !important;
+  color: #ffcc00 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='brutalist'] .data-table td {
+  border: 1px solid #111 !important;
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .data-table tbody tr:hover {
+  background: #fff3bf !important;
+}
+
+:root[data-theme='brutalist'] .page-btn {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0 #111;
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .page-btn:hover:not(:disabled) {
+  background: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .page-btn.is-active {
+  background: #111 !important;
+  color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .drawer {
+  background: #fffdf6 !important;
+  border-left: 3px solid #111 !important;
+  box-shadow: -8px 0 0 #111 !important;
+}
+
+:root[data-theme='brutalist'] .drawer__head,
+:root[data-theme='brutalist'] .drawer__section {
+  border-color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .detail-tile,
+:root[data-theme='brutalist'] .link-row {
+  background: #f0ebdd !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+}
+
+:root[data-theme='brutalist'] .drawer-overlay {
+  background: rgba(17, 17, 17, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+:root[data-theme='brutalist'] .login-visual {
+  background: #111 !important;
+  border-right: 3px solid #111;
+}
+
+:root[data-theme='brutalist'] .login-visual .brand-name {
+  color: #fffdf6;
+}
+
+:root[data-theme='brutalist'] .login-visual .brand-name span {
+  color: #ffcc00;
+}
+
+:root[data-theme='brutalist'] .login-headline .gradient-text {
+  background: #ffcc00;
+}
+
+:root[data-theme='brutalist'] .login-lede,
+:root[data-theme='brutalist'] .feature-list span {
+  color: #b9b3a3;
+}
+
+:root[data-theme='brutalist'] .feature-icon {
+  background: transparent !important;
+  border: 2px solid #ffcc00 !important;
+  border-radius: 0 !important;
+  color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .glass-chip {
+  background: #111 !important;
+  border: 2px solid #fffdf6 !important;
+  border-radius: 0 !important;
+  color: #fffdf6 !important;
+}
+
+:root[data-theme='brutalist'] .login-panel {
+  background: #f4f0e6 !important;
+}
+
+:root[data-theme='brutalist'] .login-card {
+  background: #fffdf6 !important;
+}
+
+:root[data-theme='brutalist'] .login-card__head p,
+:root[data-theme='brutalist'] .login-foot {
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .field__label {
+  color: #111;
+}
+
+:root[data-theme='brutalist'] .input-wrap {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .input-wrap:focus-within {
+  border-color: #2d5bff !important;
+  background: #fffdf6 !important;
+  box-shadow: 4px 4px 0 #2d5bff;
+}
+
+:root[data-theme='brutalist'] .input-icon {
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .form-error {
+  background: #ffe3e0;
+  border: 2px solid #111;
+  border-radius: 0;
+  color: #8f130d;
+}
+
+:root[data-theme='brutalist'] .login-preview {
+  background: #fffdf6 !important;
+}
+
+:root[data-theme='brutalist'] .theme-switch {
+  background: #fffdf6 !important;
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .theme-switch__title {
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .theme-switch__btn {
+  border-radius: 0 !important;
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .theme-switch__btn:hover {
+  background: #ffcc00 !important;
+  color: #111 !important;
+}
+
+:root[data-theme='brutalist'] .theme-switch__btn.is-active {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: #ffcc00 !important;
+}
+
+:root[data-theme='brutalist'] .theme-switch__index {
+  opacity: 0.9;
+}
+
+:root[data-theme='brutalist'] .app-footer {
+  border-top: 3px solid #111;
+  color: #5c5646;
+}
+
+:root[data-theme='brutalist'] .app-footer__brand {
+  color: #111;
+}
+
+@media (max-width: 1280px) {
+  .theme-switch__title {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .theme-switch__btn {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+
+  .theme-switch__index {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .login-theme-float {
     display: none;
   }
 }

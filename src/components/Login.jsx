@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
+import ThemeSwitch from './ThemeSwitch.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Login() {
@@ -131,6 +132,9 @@ export default function Login() {
       </section>
 
       <section className="login-panel">
+        <div className="login-theme-float">
+          <ThemeSwitch compact />
+        </div>
         <div className="login-card">
           <div className="login-card__head">
             <span className="lock-badge">

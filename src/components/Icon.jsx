@@ -207,6 +207,13 @@ const paths = {
       <path d="M5.5 5h13l3.5 7v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5Z" />
     </>
   ),
+  bookmark: <path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4-7 4v-16a1 1 0 0 1 1-1Z" />,
+  bookmarkFilled: (
+    <path
+      d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4-7 4v-16a1 1 0 0 1 1-1Z"
+      fill="currentColor"
+    />
+  ),
 }
 
 export default function Icon({ name, size = 20, strokeWidth = 1.8, className = '', ...rest }) {

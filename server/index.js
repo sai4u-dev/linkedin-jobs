@@ -9,6 +9,7 @@ import dotenv from 'dotenv'
 import { connectDb } from './db.js'
 import { Job } from './models/Job.js'
 import { Dataset } from './models/Dataset.js'
+import { Bookmark } from './models/Bookmark.js'
 import { requireAuth } from './middleware/auth.js'
 
 dotenv.config()
@@ -83,6 +84,52 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
       role: req.user.role,
     },
   })
+})
+
+function currentUser(req) {
+  return String(req.user.email || req.user.sub || '').toLowerCase()
+}
+
+app.get('/api/bookmarks', requireAuth, async (req, res) => {
+  const user = currentUser(req)
+  const bookmarks = await Bookmark.find({ user }).sort({ createdAt: -1 }).lean()
+  res.json({
+    items: bookmarks.map((bookmark) => ({
+      job_id: String(bookmark.job_id),
+      job_url: bookmark.job_url,
+      created_at: bookmark.createdAt,
+    })),
+    total: bookmarks.length,
+  })
+})
+
+app.post('/api/bookmarks/:id', requireAuth, async (req, res) => {
+  const { id } = req.params
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ error: 'Invalid job id' })
+  }
+
+  const job = await Job.findById(id).select('job_url').lean()
+  if (!job) return res.status(404).json({ error: 'Job not found' })
+
+  const user = currentUser(req)
+  await Bookmark.updateOne(
+    { user, job_id: id },
+    { $setOnInsert: { user, job_id: id, job_url: job.job_url } },
+    { upsert: true }
+  )
+
+  res.json({ bookmarked: true, job_id: id })
+})
+
+app.delete('/api/bookmarks/:id', requireAuth, async (req, res) => {
+  const { id } = req.params
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ error: 'Invalid job id' })
+  }
+
+  await Bookmark.deleteOne({ user: currentUser(req), job_id: id })
+  res.json({ bookmarked: false, job_id: id })
 })
 
 app.get('/api/dataset', requireAuth, async (req, res) => {
@@ -172,6 +219,7 @@ app.get('/api/jobs', requireAuth, async (req, res) => {
     sort = 'order',
     page = '1',
     limit = '9',
+    bookmarked = '',
   } = req.query
 
   const query = {}
@@ -186,6 +234,10 @@ app.get('/api/jobs', requireAuth, async (req, res) => {
       ...(query.$and || []),
       { $or: [{ city: rx }, { region: rx }, { location: rx }, { search_keyword: rx }] },
     ]
+  }
+  if (bookmarked && bookmarked !== '0' && bookmarked !== 'false') {
+    const bookmarkedIds = await Bookmark.distinct('job_id', { user: currentUser(req) })
+    query._id = { $in: bookmarkedIds }
   }
 
   const sortMap = {

@@ -4,6 +4,7 @@ import { api, formatRelativeTime } from '../lib/api.js'
 import { useNow } from '../lib/useNow.js'
 import { ErrorNote, EmptyState, SkeletonCards } from '../components/ui.jsx'
 import JobCard from '../components/JobCard.jsx'
+import { useBookmarks } from '../context/BookmarkContext.jsx'
 
 const SORTS = [
   { value: 'order', label: 'Collection order' },
@@ -17,10 +18,12 @@ const PAGE_SIZE = 9
 
 export default function Jobs({ refreshKey, seed, onOpenJob }) {
   const now = useNow()
+  const { has, toggle, count: savedCount, version: bookmarkVersion } = useBookmarks()
   const [search, setSearch] = useState(seed?.q || '')
   const [debounced, setDebounced] = useState(seed?.q || '')
   const [location, setLocation] = useState('')
   const [sort, setSort] = useState('order')
+  const [savedOnly, setSavedOnly] = useState(false)
   const [view, setView] = useState('grid')
   const [page, setPage] = useState(1)
   const [data, setData] = useState(null)
@@ -48,9 +51,10 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
       sort,
       page: String(page),
       limit: String(PAGE_SIZE),
+      bookmarked: savedOnly ? '1' : '',
     })
     return params.toString()
-  }, [debounced, location, sort, page])
+  }, [debounced, location, sort, savedOnly, page])
 
   useEffect(() => {
     let cancelled = false
@@ -69,16 +73,17 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
     return () => {
       cancelled = true
     }
-  }, [queryString, refreshKey, reload])
+  }, [queryString, refreshKey, reload, bookmarkVersion])
 
   const facets = data?.facets
-  const activeCount = [location, debounced].filter(Boolean).length
+  const activeCount = [location, debounced, savedOnly ? 'saved' : ''].filter(Boolean).length
 
   function resetAll() {
     setSearch('')
     setDebounced('')
     setLocation('')
     setSort('order')
+    setSavedOnly(false)
     setPage(1)
   }
 
@@ -179,6 +184,18 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
             ) : null}
           </p>
           <div className="toolbar-actions">
+            <button
+              className={`btn btn--sm ${savedOnly ? 'btn--primary' : 'btn--ghost'}`}
+              onClick={() => {
+                setSavedOnly((value) => !value)
+                setPage(1)
+              }}
+              aria-pressed={savedOnly}
+              title="Show bookmarked jobs"
+            >
+              <Icon name={savedOnly ? 'bookmarkFilled' : 'bookmark'} size={14} />
+              Saved{savedCount ? ` (${savedCount})` : ''}
+            </button>
             {activeCount ? (
               <button className="btn btn--ghost btn--sm" onClick={resetAll}>
                 <Icon name="x" size={14} /> Clear filters
@@ -266,15 +283,30 @@ export default function Jobs({ refreshKey, seed, onOpenJob }) {
                             <span className="tag tag--accent">{job.data_source || 'live'}</span>
                           </td>
                           <td className="num">
-                            <button
-                              className="btn btn--soft btn--sm"
-                              onClick={(event) => {
-                                event.stopPropagation()
-                                onOpenJob(job)
-                              }}
-                            >
-                              View
-                            </button>
+                            <div className="table-actions">
+                              <button
+                                type="button"
+                                className={`bookmark-btn bookmark-btn--sm ${has(job._id) ? 'is-saved' : ''}`}
+                                onClick={(event) => {
+                                  event.stopPropagation()
+                                  toggle(job).catch(() => {})
+                                }}
+                                aria-pressed={has(job._id)}
+                                aria-label={has(job._id) ? 'Remove bookmark' : 'Bookmark job'}
+                                title={has(job._id) ? 'Remove bookmark' : 'Bookmark job'}
+                              >
+                                <Icon name={has(job._id) ? 'bookmarkFilled' : 'bookmark'} size={14} />
+                              </button>
+                              <button
+                                className="btn btn--soft btn--sm"
+                                onClick={(event) => {
+                                  event.stopPropagation()
+                                  onOpenJob(job)
+                                }}
+                              >
+                                View
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       )

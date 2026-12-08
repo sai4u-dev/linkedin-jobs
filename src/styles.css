@@ -1581,6 +1581,58 @@ ul {
   margin-bottom: 14px;
 }
 
+.job-card__top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bookmark-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  transition: 0.16s ease;
+}
+
+.bookmark-btn:hover {
+  color: var(--violet-2);
+  border-color: rgba(124, 108, 255, 0.4);
+  background: rgba(124, 108, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.bookmark-btn.is-saved {
+  color: #0b0d16;
+  background: linear-gradient(135deg, var(--violet-2), var(--violet));
+  border-color: transparent;
+  box-shadow: 0 8px 20px -10px rgba(124, 108, 255, 0.9);
+}
+
+.bookmark-btn:active {
+  transform: scale(0.94);
+}
+
+.bookmark-btn--sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
 .job-avatar {
   display: grid;
   place-items: center;
@@ -3951,6 +4003,25 @@ ul {
   background: #008a43;
   box-shadow: none;
   border-radius: 0;
+}
+
+:root[data-theme='brutalist'] .bookmark-btn {
+  border: 2px solid #111 !important;
+  border-radius: 0 !important;
+  background: #fffdf6 !important;
+  color: #111 !important;
+  box-shadow: 2px 2px 0 #111;
+}
+
+:root[data-theme='brutalist'] .bookmark-btn:hover {
+  background: #ffe680 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #111;
+}
+
+:root[data-theme='brutalist'] .bookmark-btn.is-saved {
+  background: #ffcc00 !important;
+  color: #111 !important;
 }
 
 :root[data-theme='brutalist'] .job-avatar,

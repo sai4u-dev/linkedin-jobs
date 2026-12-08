@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Icon from './Icon.jsx'
 import { avatarColors, formatRelativeTime, initials } from '../lib/api.js'
+import { useBookmarks } from '../context/BookmarkContext.jsx'
 import { useNow } from '../lib/useNow.js'
 
 function toObject(value) {
@@ -11,6 +12,8 @@ function toObject(value) {
 
 export default function JobDrawer({ job, onClose }) {
   const now = useNow()
+  const { has, toggle } = useBookmarks()
+  const saved = job ? has(job._id) : false
 
   useEffect(() => {
     if (!job) return undefined
@@ -83,6 +86,15 @@ export default function JobDrawer({ job, onClose }) {
             <a className="btn btn--primary" href={job.apply_link || job.job_url} target="_blank" rel="noreferrer">
               Apply on LinkedIn <Icon name="externalLink" size={16} />
             </a>
+            <button
+              type="button"
+              className={`btn ${saved ? 'btn--soft' : 'btn--ghost'}`}
+              onClick={() => toggle(job).catch(() => {})}
+              aria-pressed={saved}
+            >
+              <Icon name={saved ? 'bookmarkFilled' : 'bookmark'} size={16} />
+              {saved ? 'Saved' : 'Save job'}
+            </button>
             <a className="btn btn--ghost" href={job.job_url} target="_blank" rel="noreferrer">
               <Icon name="link" size={16} /> Original
             </a>

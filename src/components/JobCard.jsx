@@ -1,9 +1,12 @@
 import Icon from './Icon.jsx'
 import { avatarColors, formatRelativeTime, initials } from '../lib/api.js'
+import { useBookmarks } from '../context/BookmarkContext.jsx'
 import { useNow } from '../lib/useNow.js'
 
 export default function JobCard({ job, onOpen, index = 0 }) {
   const now = useNow()
+  const { has, toggle } = useBookmarks()
+  const saved = has(job._id)
   const postedAt = job.posted_at ? new Date(job.posted_at).getTime() : NaN
   const ageHours = Number.isNaN(postedAt) ? null : (now - postedAt) / 3600000
   const fresh = ageHours != null && ageHours >= 0 && ageHours <= 3
@@ -16,12 +19,27 @@ export default function JobCard({ job, onOpen, index = 0 }) {
         <span className="job-avatar" style={avatarColors(job.company)}>
           {initials(job.company)}
         </span>
-        <span
-          className={`posted-pill ${fresh ? 'posted-pill--fresh' : ''}`}
-          title={job.posted_at_approx || job.posted_at || ''}
-        >
-          <Icon name="clock" size={13} /> {postedLabel}
-        </span>
+        <div className="job-card__top-actions">
+          <span
+            className={`posted-pill ${fresh ? 'posted-pill--fresh' : ''}`}
+            title={job.posted_at_approx || job.posted_at || ''}
+          >
+            <Icon name="clock" size={13} /> {postedLabel}
+          </span>
+          <button
+            type="button"
+            className={`bookmark-btn ${saved ? 'is-saved' : ''}`}
+            onClick={(event) => {
+              event.stopPropagation()
+              toggle(job).catch(() => {})
+            }}
+            aria-pressed={saved}
+            aria-label={saved ? 'Remove bookmark' : 'Bookmark job'}
+            title={saved ? 'Remove bookmark' : 'Bookmark job'}
+          >
+            <Icon name={saved ? 'bookmarkFilled' : 'bookmark'} size={16} />
+          </button>
+        </div>
       </div>
 
       <h3 className="job-card__title">{job.title}</h3>

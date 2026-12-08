@@ -1,4 +1,5 @@
 import { AuthProvider, useAuth } from './context/AuthContext.jsx'
+import { BookmarkProvider } from './context/BookmarkContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import Login from './components/Login.jsx'
 import Shell from './components/Shell.jsx'
@@ -26,7 +27,13 @@ function Gate() {
     )
   }
 
-  return user ? <Shell /> : <Login />
+  return user ? (
+    <BookmarkProvider>
+      <Shell />
+    </BookmarkProvider>
+  ) : (
+    <Login />
+  )
 }
 
 export default function App() {

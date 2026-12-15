@@ -1740,6 +1740,30 @@ ul {
   background: rgba(124, 108, 255, 0.12);
 }
 
+.job-card__tags {
+  flex-wrap: nowrap;
+  align-items: center;
+  min-height: 24px;
+}
+
+.job-card__tags .tag {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.job-card__tags .tag--muted {
+  flex: none;
+}
+
+.tag__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .job-card__foot {
   display: flex;
   align-items: center;

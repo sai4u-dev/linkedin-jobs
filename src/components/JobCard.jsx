@@ -50,14 +50,20 @@ export default function JobCard({ job, onOpen, index = 0 }) {
         <span>{job.location || 'Location not listed'}</span>
       </p>
 
-      <div className="tag-row">
-        {searches.slice(0, 3).map((tag) => (
-          <span className="tag" key={tag}>
-            {tag}
-          </span>
-        ))}
-        {searches.length > 3 ? <span className="tag tag--muted">+{searches.length - 3}</span> : null}
-      </div>
+      {searches.length ? (
+        <div className="tag-row job-card__tags">
+          {searches.slice(0, 2).map((tag) => (
+            <span className="tag" key={tag} title={tag}>
+              <span className="tag__text">{tag}</span>
+            </span>
+          ))}
+          {searches.length > 2 ? (
+            <span className="tag tag--muted" title={`${searches.length - 2} more tracks`}>
+              +{searches.length - 2}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="job-card__foot">
         <span className="evidence-badge">

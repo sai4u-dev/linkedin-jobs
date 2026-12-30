@@ -63,16 +63,16 @@ export default function Overview({ refreshKey, onOpenJob, onNavigate }) {
           <p className="pulse-card__lede">
             Collected {formatDate(dataset?.collected_at)} for {dataset?.filters?.location || 'India'} ·{' '}
             {dataset?.filters?.posted_within || 'Past 24 hours'} · {dataset?.searches?.length ?? 0} search tracks.
-            Browse role tracks, freshness and search coverage in one place.
+            Browse job roles, freshness and search coverage in one place.
           </p>
           <div className="pulse-card__chips">
             {stats ? (
               <>
                 <span className="glass-chip">
-                  <Icon name="layers" size={14} /> {stats.filters} role tracks
+                  <Icon name="layers" size={14} /> {stats.filters} search tracks
                 </span>
                 <span className="glass-chip">
-                  <Icon name="zap" size={14} /> {stats.multiFilter} dual-track roles
+                  <Icon name="zap" size={14} /> {stats.multiFilter} multi-track listings
                 </span>
                 <span className="glass-chip">
                   <Icon name="clock" size={14} /> {stats.avgHours}h average freshness
@@ -114,7 +114,7 @@ export default function Overview({ refreshKey, onOpenJob, onNavigate }) {
           tone="violet"
           label="Total listings"
           value={stats ? stats.total : '—'}
-          foot={stats ? `${stats.filters} role tracks captured` : ''}
+          foot={stats ? `${stats.filters} search tracks captured` : ''}
           loading={!stats}
         />
         <StatCard
@@ -136,7 +136,7 @@ export default function Overview({ refreshKey, onOpenJob, onNavigate }) {
         <StatCard
           icon="target"
           tone="amber"
-          label="Dual-track roles"
+          label="Multi-track listings"
           value={stats ? stats.multiFilter : '—'}
           foot="Listed under 2+ search tracks"
           loading={!stats}
@@ -145,12 +145,12 @@ export default function Overview({ refreshKey, onOpenJob, onNavigate }) {
 
       <div className="chart-grid">
         <SectionCard
-          title="Listings by role track"
-          hint="Counted across every matched search filter"
-          icon="layers"
+          title="Listings by job role"
+          hint="Grouped by role category from job titles"
+          icon="briefcase"
           className="span-7"
         >
-          {data ? <BarList items={data.filterCounts} /> : <div className="skeleton skeleton--block" />}
+          {data ? <BarList items={data.roleCounts || []} /> : <div className="skeleton skeleton--block" />}
         </SectionCard>
 
         <SectionCard title="Posting freshness" hint="How recently each role was posted" icon="clock" className="span-5">

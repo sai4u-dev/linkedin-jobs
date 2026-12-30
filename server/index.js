@@ -10,6 +10,7 @@ import { connectDb } from './db.js'
 import { Job } from './models/Job.js'
 import { Dataset } from './models/Dataset.js'
 import { Bookmark } from './models/Bookmark.js'
+import { classifyJobRole } from './roles.js'
 import { requireAuth } from './middleware/auth.js'
 
 dotenv.config()
@@ -141,7 +142,7 @@ app.get('/api/dataset', requireAuth, async (req, res) => {
 })
 
 app.get('/api/overview', requireAuth, async (req, res) => {
-  const [total, companies, filterAgg, locationAgg, primaryAgg, recent, hoursAgg, multiFilter, dataset] =
+  const [total, companies, filterAgg, locationAgg, primaryAgg, recent, hoursAgg, multiFilter, dataset, roleJobs] =
     await Promise.all([
       Job.countDocuments({}),
       Job.distinct('company'),
@@ -163,6 +164,7 @@ app.get('/api/overview', requireAuth, async (req, res) => {
       Job.find({ posted_hours: { $ne: null } }).select('posted_hours').lean(),
       Job.countDocuments({ 'matched_searches.1': { $exists: true } }),
       Dataset.findOne({ key: 'default' }).lean(),
+      Job.find({}).select('title matched_searches').lean(),
     ])
 
   const buckets = [
@@ -191,6 +193,15 @@ app.get('/api/overview', requireAuth, async (req, res) => {
     unavailable: searchStatus.filter((item) => !item.results_collected).length,
   }
 
+  const roleTallies = new Map()
+  for (const job of roleJobs) {
+    const role = classifyJobRole(job)
+    roleTallies.set(role, (roleTallies.get(role) || 0) + 1)
+  }
+  const roleCounts = [...roleTallies.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+
   res.json({
     stats: {
       total,
@@ -202,6 +213,7 @@ app.get('/api/overview', requireAuth, async (req, res) => {
       latestPostedHours: recent[0]?.posted_hours ?? null,
     },
     filterCounts: filterAgg.map((item) => ({ name: item._id, count: item.count })),
+    roleCounts,
     locationCounts: locationAgg.map((item) => ({ name: item._id, count: item.count })),
     primarySearchCounts: primaryAgg.map((item) => ({ name: item._id || 'Unknown', count: item.count })),
     postedBuckets: buckets,
